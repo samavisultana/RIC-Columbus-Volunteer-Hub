@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "title": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["volunteer", "program_lead", "coordinator", "admin"] },
+        "managedCategories": { "type": "array", "description": "Up to 22 volunteer categories for Program Leads." },
+        "linkedVolunteerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]*$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "title", "role", "managedCategories", "createdAt", "updatedAt"]
+    },
+    "Volunteer": {
+      "title": "Volunteer",
+      "description": "Operational volunteer record without private PII fields.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Active", "Pending", "Inactive"] },
+        "joinDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "activeYears": { "type": "array", "description": "List of active reporting years (max 20)." },
+        "scheduleCommitment": { "type": "string", "enum": ["Drop-in / Flexible", "Monthly Scheduled", "Weekly Scheduled"] },
+        "isProgramLead": { "type": "boolean" },
+        "ledCategories": { "type": "array", "description": "Categories led by this volunteer (max 22)." },
+        "preferredCategories": { "type": "array", "description": "Preferred service categories (max 22)." },
+        "languages": { "type": "string", "maxLength": 200 },
+        "availabilityNotes": { "type": "string", "maxLength": 300 },
+        "leadershipInterest": { "type": "boolean" },
+        "motivation": { "type": "string", "maxLength": 1000 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "status", "joinDate", "activeYears", "scheduleCommitment", "isProgramLead", "ledCategories", "preferredCategories", "languages", "availabilityNotes", "leadershipInterest", "motivation", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "VolunteerPrivate": {
+      "title": "VolunteerPrivate",
+      "description": "Isolated PII document for volunteer contact details.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "emergencyContact": { "type": "string", "maxLength": 200 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "phone", "emergencyContact", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "AttendanceEntry": {
+      "title": "AttendanceEntry",
+      "description": "Single attendance and volunteer hours row in the daily volunteers log.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "volunteerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "volunteerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hours": { "type": "number" },
+        "status": { "type": "string", "enum": ["Verified", "Pending Review"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "loggedBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "volunteerId", "volunteerName", "category", "hours", "status", "notes", "loggedBy", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "Shift": {
+      "title": "Shift",
+      "description": "Public upcoming volunteer opportunity.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "timeRange": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 140 },
+        "leadName": { "type": "string", "maxLength": 120 },
+        "spotsTotal": { "type": "number" },
+        "description": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "date", "timeRange", "location", "leadName", "spotsTotal", "description", "createdAt", "updatedAt"]
+    },
+    "ShiftRsvp": {
+      "title": "ShiftRsvp",
+      "description": "Volunteer RSVP record inside a shift subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "volunteerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "volunteerName", "createdAt"]
+    },
+    "GrantRecord": {
+      "title": "GrantRecord",
+      "description": "Grant deliverable and funder compliance milestone.",
+      "type": "object",
+      "properties": {
+        "grantName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "funder": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "reportingPeriod": { "type": "string", "maxLength": 80 },
+        "nextReportDue": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "awardAmount": { "type": "number" },
+        "requiredMetricType": { "type": "string", "enum": ["totalHours", "uniqueVolunteers", "retainedTwoYears", "retainedThreeYears", "scheduledRegulars", "programLeads", "highCommitment120Hrs", "categoryHours"] },
+        "targetValue": { "type": "number" },
+        "targetCategory": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["On Track", "Needs Attention", "Report Due Soon", "Submitted"] },
+        "deliverableSummary": { "type": "string", "maxLength": 600 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grantName", "funder", "reportingPeriod", "nextReportDue", "awardAmount", "requiredMetricType", "targetValue", "status", "deliverableSummary", "ownerName", "createdAt", "updatedAt"]
+    },
+    "OutcomeSurvey": {
+      "title": "OutcomeSurvey",
+      "description": "Aggregated annual volunteer belonging and cultural appreciation survey summary.",
+      "type": "object",
+      "properties": {
+        "periodLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dateCollected": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "responsesCount": { "type": "number" },
+        "belongingPct": { "type": "number" },
+        "culturalAppreciationPct": { "type": "number" },
+        "reducedIsolationPct": { "type": "number" },
+        "leadershipSatisfactionPct": { "type": "number" },
+        "qualitativeHighlight": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["periodLabel", "dateCollected", "responsesCount", "belongingPct", "culturalAppreciationPct", "reducedIsolationPct", "leadershipSatisfactionPct", "qualitativeHighlight", "createdAt", "updatedAt"]
+    },
+    "KpiTargets": {
+      "title": "KpiTargets",
+      "description": "Annual KPI target thresholds and in-kind valuation rate.",
+      "type": "object",
+      "properties": {
+        "uniqueVolunteers": { "type": "number" },
+        "totalHours": { "type": "number" },
+        "retainedTwoYears": { "type": "number" },
+        "retainedThreeYears": { "type": "number" },
+        "scheduledRegulars": { "type": "number" },
+        "programLeads": { "type": "number" },
+        "highCommitment120Hrs": { "type": "number" },
+        "reportingYear": { "type": "number" },
+        "volunteerHourValueRate": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uniqueVolunteers", "totalHours", "retainedTwoYears", "retainedThreeYears", "scheduledRegulars", "programLeads", "highCommitment120Hrs", "reportingYear", "volunteerHourValueRate", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin allowlist marker document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "AdminMarker" },
+      "description": "Trusted admin allowlist markers."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "UserAccount" },
+      "description": "User profiles and RBAC role assignments."
+    },
+    "/volunteers/{volunteerId}": {
+      "schema": { "$ref": "Volunteer" },
+      "description": "Operational volunteer records with PII separated."
+    },
+    "/volunteers_private/{volunteerId}": {
+      "schema": { "$ref": "VolunteerPrivate" },
+      "description": "Protected volunteer PII (email, phone, emergency contact)."
+    },
+    "/attendance_entries/{entryId}": {
+      "schema": { "$ref": "AttendanceEntry" },
+      "description": "Daily volunteers spreadsheet attendance logs."
+    },
+    "/shifts/{shiftId}": {
+      "schema": { "$ref": "Shift" },
+      "description": "Publicly browsable volunteer shifts."
+    },
+    "/shifts/{shiftId}/rsvps/{uid}": {
+      "schema": { "$ref": "ShiftRsvp" },
+      "description": "Per-user shift RSVP subcollection."
+    },
+    "/grants/{grantId}": {
+      "schema": { "$ref": "GrantRecord" },
+      "description": "Grant awards and linked KPI compliance deliverables."
+    },
+    "/surveys/{surveyId}": {
+      "schema": { "$ref": "OutcomeSurvey" },
+      "description": "Annual outcome measurement survey summaries."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "KpiTargets" },
+      "description": "Annual KPI targets configuration."
+    }
+  }
+}

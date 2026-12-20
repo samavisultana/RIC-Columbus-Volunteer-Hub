@@ -1,0 +1,6 @@
+{
+  "name": "RIC Columbus Volunteer Hub",
+  "description": "Volunteer sign-up portal, daily attendance spreadsheet, KPI tracking, outcome measurement, and role-based reporting dashboards for Riverview International Center Columbus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
